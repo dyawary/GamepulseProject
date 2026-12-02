@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamePulse | Gaming News, Ratings & Reviews</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#131A2A',
+                            900: '#0f172a',
+                            950: '#0B0F19',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        .glass-panel {
+            background: rgba(11, 15, 25, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        @keyframes equaliser {
+            0%, 100% { height: 25%; }
+            50% { height: 95%; }
+        }
+        .eq-bar {
+            animation: equaliser 0.9s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-slate-950 overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. HEADER NAVIGATION BAR
+         - Left: Logo Box + Website Title
+         - Center: Tabs/Categories (Ratings/Reviews, Game News & Events, What's Hot, About Us)
+         - Right: User Sign-In Profile Avatar Button
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/80 glass-panel">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                
+                <!-- Left: Website Logo & Title Box -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 p-2 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-500/60 transition-all group text-left shrink-0">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-400 via-blue-500 to-violet-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="gamepad-2" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white block leading-none">
+                            GAME<span class="text-cyan-400">PULSE</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold hidden sm:block mt-0.5">
+                            Demos, Reviews &amp; News
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Center: Navigation Tabs/Categories Box (Desktop) -->
+                <nav aria-label="Primary Categories" class="hidden lg:flex items-center bg-slate-900/90 border border-slate-800 rounded-xl p-1.5 shadow-inner">
+                    <button onclick="navigateTo('console', 'Switch')" id="tab-demos" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-2">
+                        <i data-lucide="joystick" class="w-4 h-4 text-cyan-400"></i>
+                        Console Demos
+                    </button>
+                    <div class="h-5 w-px bg-slate-800 mx-1"></div>
+                    <button onclick="switchHomeSection('reviews')" id="tab-reviews" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-2">
+                        <i data-lucide="star" class="w-4 h-4 text-amber-400"></i>
+                        Ratings/Reviews
+                    </button>
+                    <div class="h-5 w-px bg-slate-800 mx-1"></div>
+                    <button onclick="switchHomeSection('news')" id="tab-news" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-2">
+                        <i data-lucide="newspaper" class="w-4 h-4 text-sky-400"></i>
+                        Game News &amp; Events
+                    </button>
+                    <div class="h-5 w-px bg-slate-800 mx-1"></div>
+                    <button onclick="switchHomeSection('hot')" id="tab-hot" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-2">
+                        <i data-lucide="flame" class="w-4 h-4 text-rose-500"></i>
+                        What's Hot
+                    </button>
+                    <div class="h-5 w-px bg-slate-800 mx-1"></div>
+                    <button onclick="switchHomeSection('about')" id="tab-about" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-2">
+                        <i data-lucide="info" class="w-4 h-4 text-violet-400"></i>
+                        About Us
+                    </button>
+                </nav>
+
+                <!-- Right: User Sign-In Avatar Box & Mobile Menu Button -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <button onclick="openSignInModal()" id="user-profile-btn" class="flex items-center gap-2.5 p-2 sm:px-3.5 sm:py-2 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-violet-500/60 hover:bg-slate-800/90 transition-all group" title="User Sign In">
+                        <div id="user-avatar-circle" class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 group-hover:border-cyan-400 flex items-center justify-center text-slate-300 group-hover:text-cyan-400 transition-colors overflow-hidden">
+                            <i data-lucide="user" class="w-5 h-5"></i>
+                        </div>
+                        <div class="hidden sm:block text-left">
+                            <p id="user-display-name" class="text-xs font-bold text-white leading-tight">Sign In</p>
+                            <p id="user-display-sub" class="text-[11px] text-slate-400 leading-tight">Google / Account</p>
+                        </div>
+                    </button>
+
+                    <!-- Mobile Navigation Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white" aria-label="Toggle navigation menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DEDICATED CONSOLE PAGE SWITCHER BAR (Switch / PC / PS5 / Xbox Full Pages) -->
+            <div class="border-t border-slate-800/70 py-2.5 flex items-center justify-between gap-3 overflow-x-auto">
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1.5">
+                        <i data-lucide="monitor-play" class="w-3.5 h-3.5 text-cyan-400"></i>
+                        Demo Pages by Console:
+                    </span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="navigateTo('home')" id="console-pill-home" class="console-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-cyan-300 border border-cyan-500/40 transition-all flex items-center gap-1.5">
+                        <i data-lucide="home" class="w-3.5 h-3.5"></i> Hub Home
+                    </button>
+                    <button onclick="navigateTo('console', 'Switch')" id="console-pill-Switch" class="console-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 hover:bg-rose-950/50 text-slate-200 border border-slate-800 hover:border-rose-500/50 transition-all flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span> Nintendo Switch
+                    </button>
+                    <button onclick="navigateTo('console', 'PC')" id="console-pill-PC" class="console-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 hover:bg-cyan-950/50 text-slate-200 border border-slate-800 hover:border-cyan-500/50 transition-all flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span> PC
+                    </button>
+                    <button onclick="navigateTo('console', 'PS5')" id="console-pill-PS5" class="console-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 hover:bg-blue-950/50 text-slate-200 border border-slate-800 hover:border-blue-500/50 transition-all flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span> PS5
+                    </button>
+                    <button onclick="navigateTo('console', 'Xbox')" id="console-pill-Xbox" class="console-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 hover:bg-emerald-950/50 text-slate-200 border border-slate-800 hover:border-emerald-500/50 transition-all flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Xbox
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Tabs Strip (Visible on < lg screens) -->
+            <div id="mobile-nav" class="hidden lg:hidden pb-3 pt-2 border-t border-slate-800/70">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <button onclick="navigateTo('console', 'Switch')" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5">
+                        <i data-lucide="joystick" class="w-3.5 h-3.5 text-cyan-400"></i> Console Demos
+                    </button>
+                    <button onclick="switchHomeSection('reviews')" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5">
+                        <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400"></i> Ratings/Reviews
+                    </button>
+                    <button onclick="switchHomeSection('news')" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5">
+                        <i data-lucide="newspaper" class="w-3.5 h-3.5 text-sky-400"></i> News &amp; Events
+                    </button>
+                    <button onclick="switchHomeSection('hot')" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5">
+                        <i data-lucide="flame" class="w-3.5 h-3.5 text-rose-500"></i> What's Hot
+                    </button>
+                    <button onclick="switchHomeSection('about')" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5">
+                        <i data-lucide="info" class="w-3.5 h-3.5 text-violet-400"></i> About Us
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         PAGE VIEW 1: MAIN HUB HOME PAGE (News, Events, Hot & New Games)
+    ====================================================================== -->
+    <main id="view-home" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- Active Category Context Banner -->
+        <div id="category-context-banner" class="hidden rounded-2xl bg-gradient-to-r from-cyan-950/80 via-slate-900 to-violet-950/80 border border-cyan-500/30 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 id="context-title" class="text-sm sm:text-base font-bold text-white">Category View</h2>
+                    <p id="context-desc" class="text-xs text-slate-300">Viewing curated section content.</p>
+                </div>
+            </div>
+            <button onclick="navigateTo('home')" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition-colors shrink-0">
+                Reset to Full Hub
+            </button>
+        </div>
+
+        <!-- HERO BANNER: "TOP GAMING NEWS" -->
+        <section id="hero-section" aria-label="Top Gaming News" class="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-850 shadow-2xl">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/95 to-indigo-950/80 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=80"
+                 onerror="this.src='https://placehold.co/1400x500/0f172a/38bdf8?text=TOP+GAMING+NEWS+%26+EVENTS'"
+                 alt="Esports Arena & Major Gaming Showcase"
+                 class="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-luminosity">
+
+            <div class="relative z-20 p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                            Top Gaming News
+                        </span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                            Winter Game Awards &amp; Demo Fest 2026
+                        </span>
+                    </div>
+
+                    <h1 id="hero-headline" class="font-display text-2xl sm:text-4xl lg:text-[40px] font-bold text-white leading-tight tracking-tight">
+                        Attack on Titan 3 &amp; Jibbers Lead 2026 Playable Console Demo Showcase
+                    </h1>
+
+                    <p id="hero-summary" class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        Jump into full multi-hour playable demos across Nintendo Switch, PC, PS5, and Xbox. Inspect official trailers, release years, pricing, and community reviews before you buy.
+                    </p>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-3">
+                        <button onclick="navigateTo('console', 'PS5')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center gap-2">
+                            <span>Explore Console Demos</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="openNewsModal(0)" class="px-4 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 font-semibold text-sm border border-slate-700 transition-all flex items-center gap-2">
+                            <i data-lucide="newspaper" class="w-4 h-4 text-violet-400"></i>
+                            <span>Read Full Story</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Side Quick Console Directory Box inside Hero -->
+                <div class="lg:col-span-4 bg-slate-950/80 border border-slate-800/90 rounded-2xl p-4 sm:p-5 space-y-3 backdrop-blur-md">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Dedicated Console Pages</span>
+                        <span class="text-xs text-cyan-400 font-mono font-semibold">4 Platforms</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="navigateTo('console', 'Switch')" class="p-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-left transition-all group">
+                            <p class="text-xs font-bold text-rose-400 flex items-center justify-between">
+                                Switch <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </p>
+                            <p class="text-[11px] text-slate-300 mt-0.5">4 Playable Demos</p>
+                        </button>
+                        <button onclick="navigateTo('console', 'PC')" class="p-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-left transition-all group">
+                            <p class="text-xs font-bold text-cyan-300 flex items-center justify-between">
+                                PC <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </p>
+                            <p class="text-[11px] text-slate-300 mt-0.5">4 Playable Demos</p>
+                        </button>
+                        <button onclick="navigateTo('console', 'PS5')" class="p-3 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-left transition-all group">
+                            <p class="text-xs font-bold text-blue-400 flex items-center justify-between">
+                                PS5 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </p>
+                            <p class="text-[11px] text-slate-300 mt-0.5">3 Playable Demos</p>
+                        </button>
+                        <button onclick="navigateTo('console', 'Xbox')" class="p-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-left transition-all group">
+                            <p class="text-xs font-bold text-emerald-400 flex items-center justify-between">
+                                Xbox <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </p>
+                            <p class="text-[11px] text-slate-300 mt-0.5">4 Playable Demos</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECONDARY FEATURED STRIP / LIVE EVENT TICKER BAR -->
+        <section aria-label="Live Event & Breaking Updates Strip" class="rounded-2xl bg-slate-850 border border-slate-800 px-4 py-3.5 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-md">
+            <div class="flex items-center gap-3 overflow-hidden">
+                <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold uppercase tracking-wider shrink-0 flex items-center gap-1.5">
+                    <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+                    Live Event
+                </span>
+                <p id="ticker-text" class="text-xs sm:text-sm text-slate-200 font-medium truncate">
+                    Winter Demo Fest Stream starts in <span class="text-cyan-400 font-bold font-mono" id="countdown-timer">02h 44m 19s</span> — Try Pikmin 4, Attack on Titan 3 &amp; Quack Hunters demos free!
+                </p>
+            </div>
+
+            <!-- Quick Topic Filter Pills -->
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                <button onclick="filterGamesByGenre('ALL')" class="genre-pill active px-3 py-1 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition-all">
+                    All Genres
+                </button>
+                <button onclick="filterGamesByGenre('Action RPG')" class="genre-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                    Action RPG
+                </button>
+                <button onclick="filterGamesByGenre('Action')" class="genre-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                    Action
+                </button>
+                <button onclick="filterGamesByGenre('Simulation')" class="genre-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                    Simulation
+                </button>
+            </div>
+        </section>
+
+        <!-- ABOUT US PANEL (Shown when "About Us" tab is clicked) -->
+        <section id="about-us-section" class="hidden rounded-2xl bg-slate-850 border border-slate-800 p-6 sm:p-8 space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-400">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-white">About GamePulse</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">Dedicated demo pages by console type, honest game ratings, trailers, and store pricing.</p>
+                </div>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                GamePulse organizes playable game demos into dedicated full-page hubs for Nintendo Switch, PC, PS5, and Xbox. Click "Play Now" on any game to open its dedicated detail page with an interactive trailer player, demo playtime timer, release year, pricing breakdown, available platforms, and community reviews.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <p class="text-2xl font-display font-bold text-cyan-400">4 Consoles</p>
+                    <p class="text-xs text-slate-400 mt-1">Switch, PC, PS5 &amp; Xbox Dedicated Pages</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <p class="text-2xl font-display font-bold text-amber-400">Verified Demos</p>
+                    <p class="text-xs text-slate-400 mt-1">Exact Playtime Estimates &amp; Instant Launch</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <p class="text-2xl font-display font-bold text-violet-400">Full Specs</p>
+                    <p class="text-xs text-slate-400 mt-1">Trailers, Prices, Release Years &amp; Reviews</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- "POPULAR & HOT GAMES" / "NEW GAMES" SECTION -->
+        <section id="games-showcase-section" aria-label="Popular and Hot Games" class="space-y-5 pt-1">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <h2 id="games-section-heading" class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
+                        <i data-lucide="flame" class="w-6 h-6 text-rose-500"></i>
+                        <span>Popular &amp; Hot Games</span>
+                    </h2>
+
+                    <!-- Interactive Toggle: Popular & Hot vs New Games -->
+                    <div class="inline-flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800">
+                        <button onclick="setGameCollection('popular')" id="btn-collection-popular" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 shadow transition-all">
+                            Popular &amp; Hot
+                        </button>
+                        <button onclick="setGameCollection('new')" id="btn-collection-new" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">
+                            New Games
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: "View All" Button -->
+                <button onclick="toggleViewAll()" id="view-all-btn" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 hover:text-cyan-300 border border-slate-700 hover:border-cyan-500/50 text-xs sm:text-sm font-bold transition-all flex items-center gap-2 shadow-sm">
+                    <span id="view-all-label">View All</span>
+                    <i data-lucide="chevron-down" id="view-all-icon" class="w-4 h-4 transition-transform"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-cyan-400"></i>
+                Click any game card or <strong class="text-cyan-300">Play Now</strong> to open its full dedicated Game Detail Page (Trailer, Demo, Year, Price &amp; Platforms).
+            </p>
+
+            <!-- 3-Column Vertical Game Card Grid -->
+            <div id="games-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Populated dynamically by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         PAGE VIEW 2: DEDICATED CONSOLE DEMO FULL PAGES (Switch / PC / PS5 / Xbox)
+         Matches Wireframe Sketches 2, 3, 4, 5:
+         - Header: "Demo Page — Console Type: [Switch / PC / PS5 / Xbox]"
+         - Full-page console-specific game cards with Year, Playtime, Price & "Play Now"
+    ====================================================================== -->
+    <section id="view-console-page" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6" aria-label="Console Demo Page">
+        
+        <!-- Console Page Header Banner -->
+        <div id="console-hero-banner" class="rounded-2xl bg-slate-850 border border-slate-800 p-6 sm:p-8 shadow-xl relative overflow-hidden">
+            <div id="console-hero-glow" class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-rose-500/15 blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold border border-slate-700 transition-colors">
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Hub
+                        </button>
+                        <span id="console-page-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                            Demo Page • Console Type: Switch
+                        </span>
+                    </div>
+
+                    <h1 id="console-page-title" class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                        Nintendo Switch Playable Demos
+                    </h1>
+                    <p id="console-page-subtitle" class="text-sm text-slate-300 max-w-2xl">
+                        Browse free playable demos available on Nintendo Switch. Check demo playtime limits, release years, store pricing, and click Play Now to launch the demo or watch the trailer.
+                    </p>
+                </div>
+
+                <!-- Quick Console Switcher Box ("Each column is a full page") -->
+                <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-3.5 shrink-0 space-y-2">
+                    <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold px-1">Switch Console Page</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2">
+                        <button onclick="navigateTo('console', 'Switch')" id="sub-btn-Switch" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-between gap-2">
+                            <span>Switch</span>
+                            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        </button>
+                        <button onclick="navigateTo('console', 'PC')" id="sub-btn-PC" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-between gap-2">
+                            <span>PC</span>
+                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                        </button>
+                        <button onclick="navigateTo('console', 'PS5')" id="sub-btn-PS5" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-between gap-2">
+                            <span>PS5</span>
+                            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                        </button>
+                        <button onclick="navigateTo('console', 'Xbox')" id="sub-btn-Xbox" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-between gap-2">
+                            <span>Xbox</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Console Games List Grid -->
+        <div id="console-games-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Populated dynamically with the exact console games from the wireframe sketches -->
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE VIEW 3: DEDICATED GAME DETAIL FULL PAGE ("Same Page" 2-Column Sketch)
+         Matches Wireframe Sketch 2:
+         - Breadcrumb: Back to [Console] Page
+         - Left Column: Trailer Player + Demo Launcher + Ratings & Reviews
+         - Right Column: Year of Game + Pricing & Editions + Available Platforms
+    ====================================================================== -->
+    <section id="view-game-detail" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6" aria-label="Game Detail Page">
+        
+        <!-- Top Breadcrumb Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-850 border border-slate-800 rounded-2xl px-4 py-3">
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+                <button onclick="goBackFromDetail()" id="detail-back-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 font-bold border border-slate-700 transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span id="detail-back-label">Back to Switch Page</span>
+                </button>
+                <span class="text-slate-600">/</span>
+                <span id="detail-breadcrumb-console" class="text-slate-400 font-semibold">Switch</span>
+                <span class="text-slate-600">/</span>
+                <span id="detail-breadcrumb-title" class="text-white font-bold">Game Title</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span id="detail-header-demo-badge" class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-xs font-bold">
+                    Demo Available
+                </span>
+            </div>
+        </div>
+
+        <!-- Title & Hero Summary Strip -->
+        <div class="rounded-2xl bg-slate-850 border border-slate-800 p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="detail-genre-badge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Action Adventure</span>
+                    <span id="detail-developer-text" class="text-xs text-slate-400 font-medium">Publisher &bull; Official Release</span>
+                </div>
+                <h1 id="detail-main-title" class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                    Game Title
+                </h1>
+                <p id="detail-short-desc" class="text-sm text-slate-300 max-w-3xl leading-relaxed">
+                    Game summary description.
+                </p>
+            </div>
+
+            <!-- Overall Score Box -->
+            <div class="flex items-center gap-3.5 bg-slate-950 border border-slate-800 px-5 py-3.5 rounded-2xl shrink-0">
+                <div class="text-right">
+                    <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold">Pulse Rating</p>
+                    <p id="detail-verdict-text" class="text-xs font-bold text-emerald-400">Universal Acclaim</p>
+                </div>
+                <div id="detail-score-box" class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 text-white font-display font-extrabold text-xl flex items-center justify-center shadow-lg">
+                    9.3
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================
+             EXACT 2-COLUMN WIREFRAME LAYOUT FROM SKETCH 2:
+             - Left Column (lg:col-span-7): Demo + Rating + Trailer
+             - Right Column (lg:col-span-5): Year of Game + Prices + Available Platforms
+        ================================================================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- LEFT COLUMN: TRAILER, DEMO LAUNCHER & RATINGS/REVIEWS -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- 1. INTERACTIVE VIDEO TRAILER PLAYER -->
+                <div class="rounded-2xl bg-slate-850 border border-slate-800 overflow-hidden shadow-xl">
+                    <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+                        <h2 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i data-lucide="film" class="w-4 h-4 text-cyan-400"></i>
+                            Official Gameplay &amp; Demo Trailer
+                        </h2>
+                        <span id="trailer-resolution-badge" class="text-[11px] font-mono text-slate-400">4K 60FPS &bull; Official Trailer</span>
+                    </div>
+
+                    <!-- Simulated Interactive Video Player Viewport -->
+                    <div class="relative aspect-video bg-slate-950 overflow-hidden group">
+                        <img id="detail-trailer-poster" src="" alt="Game Trailer Preview" class="w-full h-full object-cover opacity-75 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+
+                        <!-- Playing Overlay Visualization (Toggled when user clicks Play Trailer) -->
+                        <div id="trailer-playing-hud" class="hidden absolute inset-0 bg-slate-950/55 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center space-y-3">
+                            <div class="flex items-end gap-1.5 h-10">
+                                <span class="w-1.5 bg-cyan-400 rounded-full eq-bar" style="animation-delay: 0s"></span>
+                                <span class="w-1.5 bg-violet-400 rounded-full eq-bar" style="animation-delay: 0.2s"></span>
+                                <span class="w-1.5 bg-cyan-400 rounded-full eq-bar" style="animation-delay: 0.4s"></span>
+                                <span class="w-1.5 bg-emerald-400 rounded-full eq-bar" style="animation-delay: 0.15s"></span>
+                                <span class="w-1.5 bg-cyan-400 rounded-full eq-bar" style="animation-delay: 0.35s"></span>
+                            </div>
+                            <p id="trailer-now-playing-label" class="font-display text-lg font-bold text-white">Now Playing: Official Reveal Trailer</p>
+                            <p class="text-xs text-cyan-300 font-mono" id="trailer-timecode">00:42 / 02:18 &bull; HD Stream Active</p>
+                        </div>
+
+                        <!-- Center Play / Pause Button -->
+                        <button onclick="toggleTrailerPlayback()" id="trailer-play-btn" class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-cyan-500/90 hover:bg-cyan-400 text-slate-950 flex items-center justify-center shadow-2xl shadow-cyan-500/40 hover:scale-105 transition-all" aria-label="Play or Pause Trailer">
+                            <i data-lucide="play" id="trailer-play-icon" class="w-7 h-7 fill-slate-950 ml-0.5"></i>
+                        </button>
+
+                        <!-- Bottom Trailer Chapter Switcher Bar -->
+                        <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-slate-950/85 border border-slate-800/90 rounded-xl px-3.5 py-2 backdrop-blur-md">
+                            <div class="flex items-center gap-2">
+                                <button onclick="selectTrailerClip('Official Gameplay Trailer')" class="trailer-clip-btn px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[11px] font-bold">
+                                    1. Gameplay Trailer
+                                </button>
+                                <button onclick="selectTrailerClip('Demo Walkthrough & Features')" class="trailer-clip-btn px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 hover:text-white border border-slate-700 text-[11px] font-semibold">
+                                    2. Demo Preview
+                                </button>
+                            </div>
+                            <span class="text-[11px] font-mono text-slate-400">2:18</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. PLAYABLE DEMO LAUNCHER CARD -->
+                <div class="rounded-2xl bg-gradient-to-r from-slate-850 via-slate-900 to-cyan-950/40 border border-cyan-500/35 p-5 sm:p-6 space-y-4 shadow-lg">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono text-[11px] font-bold uppercase">
+                                    Free Demo Available
+                                </span>
+                                <span id="detail-demo-playtime" class="px-2.5 py-0.5 rounded-md bg-slate-950 text-cyan-300 border border-slate-700 font-mono text-xs font-bold">
+                                    2–4 hr playtime
+                                </span>
+                            </div>
+                            <h3 id="detail-demo-heading" class="font-display text-xl font-bold text-white pt-1">
+                                Playable Demo Ready
+                            </h3>
+                            <p id="detail-demo-notes" class="text-xs text-slate-300">
+                                Save data transfers directly to the full retail version upon purchase.
+                            </p>
+                        </div>
+
+                        <button onclick="launchGameDemo()" id="detail-launch-demo-btn" class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2 shrink-0">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            <span id="detail-launch-btn-text">Launch Free Demo</span>
+                        </button>
+                    </div>
+
+                    <!-- Demo Progress Bar (Appears when user clicks Launch Demo) -->
+                    <div id="demo-launch-status" class="hidden pt-2 border-t border-slate-800/80 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span id="demo-status-label" class="text-cyan-300 font-semibold">Initializing Cloud Demo Session...</span>
+                            <span id="demo-status-percent" class="font-mono text-slate-300 font-bold">0%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
+                            <div id="demo-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 w-0 transition-all duration-300"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. RATINGS & COMMUNITY REVIEWS SECTION -->
+                <div class="rounded-2xl bg-slate-850 border border-slate-800 p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                            Ratings &amp; Player Reviews
+                        </h3>
+                        <span id="detail-review-count" class="text-xs font-mono text-slate-400">Reviews</span>
+                    </div>
+
+                    <!-- Score Breakdown Bars -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-950/75 border border-slate-800">
+                        <div>
+                            <p class="text-[11px] text-slate-400">Critic Score</p>
+                            <p id="detail-critic-score" class="font-display text-xl font-bold text-emerald-400">92 / 100</p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] text-slate-400">User Rating</p>
+                            <p id="detail-user-score" class="font-display text-xl font-bold text-amber-300">4.8 ★</p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] text-slate-400">Demo Satisfaction</p>
+                            <p class="font-display text-xl font-bold text-cyan-300">96% Positive</p>
+                        </div>
+                    </div>
+
+                    <!-- Reviews List -->
+                    <div id="detail-reviews-list" class="space-y-3">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <!-- Add New Review Form -->
+                    <form onsubmit="submitDetailPageReview(event)" class="pt-3 border-t border-slate-800 flex flex-col sm:flex-row gap-2.5">
+                        <select id="detail-review-rating" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-amber-300 focus:outline-none focus:border-cyan-500">
+                            <option value="10">★ 10/10 Masterpiece</option>
+                            <option value="9" selected>★ 9/10 Great</option>
+                            <option value="8">★ 8/10 Good</option>
+                            <option value="7">★ 7/10 Solid</option>
+                        </select>
+                        <input id="detail-review-input" type="text" required placeholder="Share your review of the demo or full game..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-colors shrink-0">
+                            Post Review
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: YEAR OF GAME, PRICES & AVAILABLE PLATFORMS -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- 1. YEAR OF GAME & RELEASE METADATA CARD -->
+                <div class="rounded-2xl bg-slate-850 border border-slate-800 p-5 sm:p-6 space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold flex items-center gap-2">
+                            <i data-lucide="calendar" class="w-4 h-4 text-violet-400"></i>
+                            Year of Game &amp; Release Info
+                        </h3>
+                        <span id="detail-year-pill" class="px-3 py-1 rounded-lg bg-violet-500/15 text-violet-300 border border-violet-500/30 font-mono text-sm font-extrabold">
+                            2023
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <p class="text-[11px] text-slate-400">Release Year</p>
+                            <p id="detail-release-year" class="font-display text-2xl font-bold text-white mt-0.5">2023</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <p class="text-[11px] text-slate-400">Demo Playtime</p>
+                            <p id="detail-side-playtime" class="font-mono text-sm font-bold text-cyan-300 mt-1.5">2–4 hr playtime</p>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-300 flex items-center justify-between pt-2 border-t border-slate-800/80">
+                        <span class="text-slate-400">Full Launch Date:</span>
+                        <span id="detail-exact-date" class="font-semibold text-white">July 21, 2023</span>
+                    </div>
+                </div>
+
+                <!-- 2. PRICES & EDITIONS CARD -->
+                <div class="rounded-2xl bg-slate-850 border border-slate-800 p-5 sm:p-6 space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold flex items-center gap-2">
+                            <i data-lucide="tag" class="w-4 h-4 text-emerald-400"></i>
+                            Prices &amp; Editions
+                        </h3>
+                        <span class="text-[11px] text-emerald-400 font-semibold">Digital &amp; Retail</span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <!-- Playable Demo Tier -->
+                        <div class="p-3.5 rounded-xl bg-emerald-950/25 border border-emerald-500/30 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-white">Playable Trial Demo</p>
+                                <p id="detail-price-demo-sub" class="text-[11px] text-emerald-300">2–4 hr playtime included</p>
+                            </div>
+                            <span class="font-mono text-sm font-extrabold text-emerald-400">FREE</span>
+                        </div>
+
+                        <!-- Standard Edition Price -->
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-white">Standard Edition</p>
+                                <p class="text-[11px] text-slate-400">Full Base Game</p>
+                            </div>
+                            <span id="detail-standard-price" class="font-mono text-base font-extrabold text-white">$59.99</span>
+                        </div>
+
+                        <!-- Deluxe Edition Price -->
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-white">Deluxe / Collector's Edition</p>
+                                <p class="text-[11px] text-slate-400">Includes Season Pass &amp; Artbook</p>
+                            </div>
+                            <span id="detail-deluxe-price" class="font-mono text-base font-extrabold text-cyan-300">$79.99</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. AVAILABLE PLATFORMS CARD -->
+                <div class="rounded-2xl bg-slate-850 border border-slate-800 p-5 sm:p-6 space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold flex items-center gap-2">
+                            <i data-lucide="layers" class="w-4 h-4 text-cyan-400"></i>
+                            Available Platforms
+                        </h3>
+                        <span id="detail-platform-count" class="text-[11px] font-mono text-slate-400">3 Platforms</span>
+                    </div>
+
+                    <div id="detail-platforms-list" class="space-y-2.5">
+                        <!-- Populated dynamically with platform badges & store buy links -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/90 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-sm text-white">GAME<span class="text-cyan-400">PULSE</span></span>
+                <span>&copy; 2026 GamePulse Media. Console Demos, Ratings &amp; News.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <button onclick="navigateTo('console', 'Switch')" class="hover:text-rose-400 transition-colors">Switch Demos</button>
+                <button onclick="navigateTo('console', 'PC')" class="hover:text-cyan-400 transition-colors">PC Demos</button>
+                <button onclick="navigateTo('console', 'PS5')" class="hover:text-blue-400 transition-colors">PS5 Demos</button>
+                <button onclick="navigateTo('console', 'Xbox')" class="hover:text-emerald-400 transition-colors">Xbox Demos</button>
+                <button onclick="switchHomeSection('about')" class="hover:text-violet-400 transition-colors">About Us</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL: USER SIGN-IN MODAL (Google Sign-In + Account Login)
+    ====================================================================== -->
+    <div id="signin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md" role="dialog" aria-modal="true">
+        <div class="relative w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl p-6 sm:p-7 space-y-5">
+            <button onclick="closeSignInModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors" aria-label="Close sign in modal">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="text-center space-y-1.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-violet-600 mx-auto flex items-center justify-center shadow-lg shadow-cyan-500/20 mb-2">
+                    <i data-lucide="user-check" class="w-6 h-6 text-white"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white" id="signin-modal-title">Sign in to GamePulse</h3>
+                <p class="text-xs text-slate-400">Sync your demo saves, post game reviews, and track releases.</p>
+            </div>
+
+            <!-- Signed-in Account View -->
+            <div id="signed-in-panel" class="hidden space-y-4">
+                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-cyan-500 to-violet-500 flex items-center justify-center font-display font-bold text-lg text-white">
+                        AX
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-white" id="logged-in-name">Alex Mercer</p>
+                        <p class="text-xs text-slate-400" id="logged-in-email">alex.gamer@gmail.com</p>
+                        <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">Google Account Linked</span>
+                    </div>
+                </div>
+                <button onclick="signOutUser()" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 font-bold text-xs transition-all">
+                    Sign Out
+                </button>
+            </div>
+
+            <!-- Sign-In Options -->
+            <div id="signed-out-panel" class="space-y-4">
+                <button onclick="completeSignIn('Google')" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm flex items-center justify-center gap-3 shadow-md transition-all">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                    </svg>
+                    <span>Sign in with Google</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="completeSignIn('Discord')" class="py-2.5 px-3 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> Discord
+                    </button>
+                    <button onclick="completeSignIn('Steam')" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="gamepad" class="w-4 h-4 text-cyan-400"></i> Steam ID
+                    </button>
+                </div>
+
+                <div class="relative flex items-center py-1">
+                    <div class="flex-grow border-t border-slate-800"></div>
+                    <span class="flex-shrink mx-3 text-[11px] uppercase tracking-wider text-slate-500 font-semibold">or email</span>
+                    <div class="flex-grow border-t border-slate-800"></div>
+                </div>
+
+                <form onsubmit="handleEmailSignIn(event)" class="space-y-3">
+                    <input id="signin-email-input" type="email" required placeholder="gamer@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
+                    <input type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm transition-all">
+                        Continue with Email
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL: NEWS & EVENT STORY READER MODAL
+    ====================================================================== -->
+    <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md" role="dialog" aria-modal="true">
+        <div class="relative w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl p-6 sm:p-8 space-y-4">
+            <button onclick="closeNewsModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <span id="news-modal-tag" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                TOP GAMING NEWS
+            </span>
+            <h3 id="news-modal-title" class="font-display text-2xl font-bold text-white leading-snug"></h3>
+            <p id="news-modal-meta" class="text-xs text-slate-400"></p>
+            <div id="news-modal-body" class="text-sm text-slate-300 leading-relaxed space-y-3 pt-2 border-t border-slate-800"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         TOAST NOTIFICATION
+    ====================================================================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 border border-cyan-500/50 text-white text-xs sm:text-sm font-medium shadow-2xl">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400 shrink-0"></i>
+        <span id="toast-message">Action completed!</span>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT APPLICATION LOGIC & CONSOLE DEMO DATABASE
+    ====================================================================== -->
+    <script>
+        // 1. Console Theme Metadata (Switch, PC, PS5, Xbox)
+        const consoleMeta = {
+            Switch: {
+                fullName: 'Nintendo Switch',
+                badgeText: 'Demo Page • Console Type: Switch',
+                subtitle: 'Explore playable demos on Nintendo Switch including Pikmin 4, Dredge, Sonic Frontiers, and Metroid Dread with exact playtime windows and save-transfer details.',
+                accentText: 'text-rose-400',
+                accentBg: 'bg-rose-500/15',
+                accentBorder: 'border-rose-500/35',
+                glowColor: 'bg-rose-500/20',
+                btnGradient: 'from-rose-500 to-red-600 hover:from-rose-400 hover:to-red-500 text-white'
+            },
+            PC: {
+                fullName: 'PC (Steam & Epic)',
+                badgeText: 'Demo Page • Console Type: PC',
+                subtitle: 'Download and play free PC demos including Quack Hunters, PowerWash Simulator, Jibbers, and Euro Truck Simulator 2.',
+                accentText: 'text-cyan-300',
+                accentBg: 'bg-cyan-500/15',
+                accentBorder: 'border-cyan-500/35',
+                glowColor: 'bg-cyan-500/20',
+                btnGradient: 'from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950'
+            },
+            PS5: {
+                fullName: 'PlayStation 5',
+                badgeText: 'Demo Page • Console Type: PS5',
+                subtitle: 'Experience PS5 playable demos including Attack on Titan 3, Street Fighter 6, and Final Fantasy VII Rebirth with DualSense support.',
+                accentText: 'text-blue-400',
+                accentBg: 'bg-blue-500/15',
+                accentBorder: 'border-blue-500/35',
+                glowColor: 'bg-blue-500/20',
+                btnGradient: 'from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white'
+            },
+            Xbox: {
+                fullName: 'Xbox Series X|S',
+                badgeText: 'Demo Page • Console Type: Xbox',
+                subtitle: 'Try popular Xbox playable demos and Game Pass trials including Street Fighter 6, Forza Horizon 5, Lies of P, and Starfield.',
+                accentText: 'text-emerald-400',
+                accentBg: 'bg-emerald-500/15',
+                accentBorder: 'border-emerald-500/35',
+                glowColor: 'bg-emerald-500/20',
+                btnGradient: 'from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950'
+            }
+        };
+
+        // 2. Complete Games Catalog (All games from user's Switch, PC, PS5 & Xbox sketches + Featured Hub items)
+        const gamesDatabase = [
+            // --- NINTENDO SWITCH PAGE GAMES (Sketch 5) ---
+            {
+                id: 'pikmin-4',
+                primaryConsole: 'Switch',
+                collection: 'popular',
+                title: 'Pikmin 4',
+                year: '2023',
+                exactDate: 'July 21, 2023',
+                playtime: '2–4 hr playtime',
+                price: '$59.99',
+                deluxePrice: '$79.99 (Bundle)',
+                genre: 'Adventure',
+                developer: 'Nintendo EPD',
+                score: '9.4',
+                criticScore: '87 / 100',
+                userScore: '4.9 ★',
+                verdict: 'Universal Acclaim',
+                image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/1e1b4b/f43f5e?text=Pikmin+4+(2023)',
+                description: 'Command miniature plant-like Pikmin and rescue dog Oatchi across lush garden worlds. Play the generous 2–4 hour opening expedition and transfer your save directly to the full game.',
+                platforms: [
+                    { name: 'Nintendo Switch', store: 'Nintendo eShop', price: '$59.99', note: 'Free 2–4 hr Demo' },
+                    { name: 'Nintendo Switch 2', store: 'Backward Compatible', price: '$59.99', note: 'Enhanced Framerate' }
+                ],
+                reviews: [
+                    { user: 'OatchiFan', rating: 10, text: 'The 2–4 hour demo hooked me completely—carried my entire save right into the full game!' },
+                    { user: 'NintenExplorer', rating: 9, text: 'Dandori challenges are endlessly replayable.' }
+                ]
+            },
+            {
+                id: 'dredge',
+                primaryConsole: 'Switch',
+                collection: 'popular',
+                title: 'Dredge',
+                year: '2023',
+                exactDate: 'March 30, 2023',
+                playtime: '45–60 min playtime',
+                price: '$24.99',
+                deluxePrice: '$34.99 (Complete Edition)',
+                genre: 'Adventure',
+                developer: 'Black Salt Games',
+                score: '9.1',
+                criticScore: '85 / 100',
+                userScore: '4.8 ★',
+                verdict: 'Indie Masterpiece',
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/0f172a/38bdf8?text=Dredge+(2023)',
+                description: 'Captain your fishing trawler across eerie archipelagos, upgrade your hull, and uncover eldritch secrets lurking beneath the fog in this atmospheric fishing adventure.',
+                platforms: [
+                    { name: 'Nintendo Switch', store: 'Nintendo eShop', price: '$24.99', note: '45–60 min Demo' },
+                    { name: 'PC (Steam & GOG)', store: 'Steam Store', price: '$24.99', note: 'Steam Deck Verified' },
+                    { name: 'PS5 & PS4', store: 'PlayStation Store', price: '$24.99', note: 'Cross-Buy' },
+                    { name: 'Xbox Series X|S', store: 'Microsoft Store', price: '$24.99', note: 'Smart Delivery' }
+                ],
+                reviews: [
+                    { user: 'HarborMaster', rating: 9, text: 'Cozy fishing by day, tense lovecraftian mystery by night.' }
+                ]
+            },
+            {
+                id: 'sonic-frontiers',
+                primaryConsole: 'Switch',
+                collection: 'popular',
+                title: 'Sonic Frontiers',
+                year: '2022',
+                exactDate: 'November 8, 2022',
+                playtime: '15 min playtime',
+                price: '$59.99',
+                deluxePrice: '$69.99 (Digital Deluxe)',
+                genre: 'Action',
+                developer: 'Sonic Team / SEGA',
+                score: '8.6',
+                criticScore: '75 / 100',
+                userScore: '4.6 ★',
+                verdict: 'High-Speed Hit',
+                image: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/172554/38bdf8?text=Sonic+Frontiers+(2022)',
+                description: 'Blast across the Starfall Islands in open-zone high-speed platforming, battling colossal Titans and unlocking Cyber Space stages.',
+                platforms: [
+                    { name: 'Nintendo Switch', store: 'Nintendo eShop', price: '$59.99', note: '15 min Demo' },
+                    { name: 'PS5 & PS4', store: 'PlayStation Store', price: '$59.99', note: '60FPS Mode' },
+                    { name: 'Xbox Series X|S', store: 'Microsoft Store', price: '$59.99', note: 'Optimized' },
+                    { name: 'PC (Steam)', store: 'Steam Store', price: '$59.99', note: 'Full Controller Support' }
+                ],
+                reviews: [
+                    { user: 'BlueBlur91', rating: 9, text: 'Titan boss themes and open-zone speed feel awesome.' }
+                ]
+            },
+            {
+                id: 'metroid-dread',
+                primaryConsole: 'Switch',
+                collection: 'popular',
+                title: 'Metroid Dread',
+                year: '2021',
+                exactDate: 'October 8, 2021',
+                playtime: '1–2 hr playtime',
+                price: '$59.99',
+                deluxePrice: '$79.99 (Special Edition)',
+                genre: 'Action',
+                developer: 'MercurySteam / Nintendo',
+                score: '9.5',
+                criticScore: '88 / 100',
+                userScore: '4.9 ★',
+                verdict: 'Essential Classic',
+                image: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/311042/f43f5e?text=Metroid+Dread+(2021)',
+                description: 'Join bounty hunter Samus Aran on planet ZDR as she evades relentless E.M.M.I. machines and unlocks fluid acrobatic abilities in this acclaimed 2D action-adventure.',
+                platforms: [
+                    { name: 'Nintendo Switch', store: 'Nintendo eShop', price: '$59.99', note: '1–2 hr Free Demo' },
+                    { name: 'Nintendo Switch 2', store: 'Backward Compatible', price: '$59.99', note: 'Playable' }
+                ],
+                reviews: [
+                    { user: 'SamusZero', rating: 10, text: 'Crisp 60fps controls and thrilling E.M.M.I. encounters right in the demo!' }
+                ]
+            },
+
+            // --- PC PAGE GAMES (Sketch 4) ---
+            {
+                id: 'quack-hunters',
+                primaryConsole: 'PC',
+                collection: 'new',
+                title: 'Quack Hunters',
+                year: '2026',
+                exactDate: 'October 14, 2026',
+                playtime: '30 min playtime',
+                price: '$14.99',
+                deluxePrice: '$24.99 (Supporter Pack)',
+                genre: 'Action',
+                developer: 'FeatherByte Studios',
+                score: '8.9',
+                criticScore: '83 / 100',
+                userScore: '4.8 ★',
+                verdict: 'Trending Indie Hit',
+                image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/0f172a/22d3ee?text=Quack+Hunters+(2026)',
+                description: 'Team up in chaotic 4-player co-op arenas to track rogue robotic waterfowl using wild physics gadgets and jet-powered hoverboats. Try the 30-minute PC demo now!',
+                platforms: [
+                    { name: 'PC (Steam)', store: 'Steam Store', price: '$14.99', note: '30 min Free Demo' },
+                    { name: 'PC (Epic Games)', store: 'Epic Store', price: '$14.99', note: 'Crossplay Enabled' }
+                ],
+                reviews: [
+                    { user: 'DuckSquad', rating: 9, text: 'Hilarious co-op chaos. The 30-minute demo sold our whole Discord group.' }
+                ]
+            },
+            {
+                id: 'powerwash-sim',
+                primaryConsole: 'PC',
+                collection: 'popular',
+                title: 'PowerWash Simulator',
+                year: '2024',
+                exactDate: 'Updated 2024 Edition',
+                playtime: '1–4 hr playtime',
+                price: '$24.99',
+                deluxePrice: '$39.99 (Ultimate Wash Bundle)',
+                genre: 'Simulation',
+                developer: 'FuturLab',
+                score: '9.0',
+                criticScore: '84 / 100',
+                userScore: '4.9 ★',
+                verdict: 'Overwhelmingly Positive',
+                image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/083344/38bdf8?text=PowerWash+Sim+(2024)',
+                description: 'Wash away stress and stubborn grime with high-pressure nozzles, soaps, and extensions across Muckingham in solo career or online co-op.',
+                platforms: [
+                    { name: 'PC (Steam & Windows)', store: 'Steam Store', price: '$24.99', note: '1–4 hr Playable Demo' },
+                    { name: 'Nintendo Switch', store: 'Nintendo eShop', price: '$24.99', note: 'Available' },
+                    { name: 'PS5 & PS4', store: 'PlayStation Store', price: '$24.99', note: 'Available' },
+                    { name: 'Xbox Series X|S', store: 'Microsoft Store', price: '$24.99', note: 'Game Pass' }
+                ],
+                reviews: [
+                    { user: 'CleanFreakPC', rating: 9.5, text: 'That ding sound when a panel hits 100% clean is pure zen.' }
+                ]
+            },
+            {
+                id: 'jibbers',
+                primaryConsole: 'PC',
+                collection: 'new',
+                title: 'Jibbers',
+                year: '2026',
+                exactDate: 'November 2, 2026',
+                playtime: 'Unlimited playtime',
+                price: '$19.99',
+                deluxePrice: '$29.99 (Soundtrack Edition)',
+                genre: 'Action',
+                developer: 'OddClock Interactive',
+                score: '9.1',
+                criticScore: '86 / 100',
+                userScore: '4.9 ★',
+                verdict: 'Editors Choice',
+                image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/1e1b4b/22d3ee?text=Jibbers+(2026)',
+                description: 'Fast-paced roguelike arcade action featuring procedural neon labyrinths, expressive movement combos, and an unlimited playtime sandbox demo on PC.',
+                platforms: [
+                    { name: 'PC (Steam)', store: 'Steam Store', price: '$19.99', note: 'Unlimited Demo Playtime' },
+                    { name: 'Steam Deck', store: 'Verified', price: '$19.99', note: '90FPS OLED Ready' }
+                ],
+                reviews: [
+                    { user: 'ArcadeKing', rating: 9, text: 'Unlimited demo playtime lets you really master the movement tech!' }
+                ]
+            },
+            {
+                id: 'euro-truck-sim-2',
+                primaryConsole: 'PC',
+                collection: 'popular',
+                title: 'Euro Truck Simulator 2',
+                year: '2012',
+                exactDate: 'October 18, 2012',
+                playtime: '5 hr playtime',
+                price: '$19.99',
+                deluxePrice: '$49.99 (Map Booster Bundle)',
+                genre: 'Simulation',
+                developer: 'SCS Software',
+                score: '9.3',
+                criticScore: '88 / 100',
+                userScore: '4.9 ★',
+                verdict: 'Timeless PC Classic',
+                image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/0f172a/38bdf8?text=Euro+Truck+Sim+2+(2012)',
+                description: 'Travel across Europe as king of the road, delivering cargo across over 60 cities, customizing heavy rigs, and building your own haulage empire.',
+                platforms: [
+                    { name: 'PC (Windows / Linux / Mac)', store: 'Steam Store', price: '$19.99', note: '5 hr Free Demo' }
+                ],
+                reviews: [
+                    { user: 'AutobahnCruiser', rating: 10, text: '14 years of continuous updates and the 5-hour demo gives you full trucking freedom.' }
+                ]
+            },
+
+            // --- PS5 PAGE GAMES (Sketch 3) ---
+            {
+                id: 'attack-on-titan-3',
+                primaryConsole: 'PS5',
+                collection: 'new',
+                title: 'Attack on Titan 3',
+                year: '2026',
+                exactDate: 'September 18, 2026',
+                playtime: '1–3 hr playtime',
+                price: '$69.99',
+                deluxePrice: '$89.99 (Survey Corps Edition)',
+                genre: 'Action',
+                developer: 'Omega Force / Koei Tecmo',
+                score: '9.3',
+                criticScore: '87 / 100',
+                userScore: '4.9 ★',
+                verdict: 'Next-Gen Spectacle',
+                image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/172554/60a5fa?text=Attack+on+Titan+3+(2026)',
+                description: 'Soar through destructible districts with next-gen Omni-Directional Mobility Gear and DualSense adaptive trigger tension in the climactic chapter.',
+                platforms: [
+                    { name: 'PlayStation 5', store: 'PlayStation Store', price: '$69.99', note: '1–3 hr Free Demo' },
+                    { name: 'PC (Steam)', store: 'Steam Store', price: '$69.99', note: '4K / DLSS' },
+                    { name: 'Xbox Series X|S', store: 'Microsoft Store', price: '$69.99', note: '60FPS Performance' }
+                ],
+                reviews: [
+                    { user: 'ScoutRegiment', rating: 9.5, text: 'The ODM grappling physics on PS5 DualSense feel unbelievable!' }
+                ]
+            },
+            {
+                id: 'street-fighter-6',
+                primaryConsole: 'PS5',
+                collection: 'popular',
+                title: 'Street Fighter 6',
+                year: '2023',
+                exactDate: 'June 2, 2023',
+                playtime: 'Unlimited playtime offline',
+                price: '$59.99',
+                deluxePrice: '$84.99 (Year 1–2 Fighters Edition)',
+                genre: 'Action',
+                developer: 'Capcom',
+                score: '9.5',
+                criticScore: '92 / 100',
+                userScore: '4.9 ★',
+                verdict: 'Fighting Game of the Generation',
+                image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/1e1b4b/60a5fa?text=Street+Fighter+6+(2023)',
+                description: 'Master the Drive System, create your custom fighter in World Tour, and practice unlimited offline 1v1 matches in the free playable demo.',
+                platforms: [
+                    { name: 'PlayStation 5', store: 'PlayStation Store', price: '$59.99', note: 'Unlimited Offline Demo' },
+                    { name: 'Xbox Series X|S', store: 'Microsoft Store', price: '$59.99', note: 'Crossplay Enabled' },
+                    { name: 'PC (Steam)', store: 'Steam Store', price: '$59.99', note: '120Hz Battle Hub' },
+                    { name: 'PlayStation 4', store: 'PlayStation Store', price: '$59.99', note: 'Available' }
+                ],
+                reviews: [
+                    { user: 'ShoryukenMaster', rating: 10, text: 'Unlimited offline demo playtime with Ryu and Luke is the gold standard for fighting games.' }
+                ]
+            },
+            {
+                id: 'ff7-rebirth',
+                primaryConsole: 'PS5',
+                collection: 'popular',
+                title: 'Final Fantasy VII Rebirth',
+                year: '2024',
+                exactDate: 'February 29, 2024',
+                playtime: '1–3 hr playtime',
+                price: '$69.99',
+                deluxePrice: '$89.99 (Digital Deluxe)',
+                genre: 'Action RPG',
+                developer: 'Square Enix',
+                score: '9.6',
+                criticScore: '92 / 100',
+                userScore: '4.9 ★',
+                verdict: 'Must-Play Masterpiece',
+                image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/0f172a/60a5fa?text=FF7+Rebirth+(2024)',
+                description: 'Journey beyond Midgar across a vast, vibrant world with Cloud, Tifa, Aerith, and Barret. Experience the Nibelheim flashback & Junon region in the 1–3 hour demo.',
+                platforms: [
+                    { name: 'PlayStation 5', store: 'PlayStation Store', price: '$69.99', note: '1–3 hr Free Demo' },
+                    { name: 'PC (Steam & Epic)', store: 'Steam Store', price: '$69.99', note: 'PC Enhanced Edition' }
+                ],
+                reviews: [
+                    { user: 'MidgarMerc', rating: 10, text: 'Synergy abilities and the Junon demo section are peak RPG storytelling.' }
+                ]
+            },
+
+            // --- XBOX PAGE GAMES (Completing the 4th Console Column) ---
+            {
+                id: 'forza-horizon-5',
+                primaryConsole: 'Xbox',
+                collection: 'popular',
+                title: 'Forza Horizon 5',
+                year: '2021',
+                exactDate: 'November 9, 2021',
+                playtime: '2 hr playtime',
+                price: '$59.99',
+                deluxePrice: '$99.99 (Premium Edition)',
+                genre: 'Simulation',
+                developer: 'Playground Games / Xbox',
+                score: '9.4',
+                criticScore: '92 / 100',
+                userScore: '4.9 ★',
+                verdict: 'Open-World Racing Benchmark',
+                image: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/064e3b/34d399?text=Forza+Horizon+5+(2021)',
+                description: 'Explore the vibrant open-world landscapes of Mexico with hundreds of the world’s greatest cars across dynamic dust storms and tropical jungles.',
+                platforms: [
+                    { name: 'Xbox Series X|S', store: 'Microsoft Store', price: '$59.99', note: '2 hr Cloud Demo / Game Pass' },
+                    { name: 'PC (Windows & Steam)', store: 'Steam / Xbox App', price: '$59.99', note: 'Cross-Save' },
+                    { name: 'PlayStation 5', store: 'PlayStation Store', price: '$59.99', note: 'Available' }
+                ],
+                reviews: [
+                    { user: 'ApexRacerX', rating: 9.5, text: 'Unmatched sense of speed and car customization.' }
+                ]
+            },
+            {
+                id: 'lies-of-p',
+                primaryConsole: 'Xbox',
+                collection: 'popular',
+                title: 'Lies of P',
+                year: '2023',
+                exactDate: 'September 19, 2023',
+                playtime: '2–3 hr playtime',
+                price: '$59.99',
+                deluxePrice: '$69.99 (Deluxe Edition)',
+                genre: 'Action RPG',
+                developer: 'NEOWIZ / Round8',
+                score: '9.1',
+                criticScore: '84 / 100',
+                userScore: '4.8 ★',
+                verdict: 'Acclaimed Soulslike',
+                image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/064e3b/34d399?text=Lies+of+P+(2023)',
+                description: 'Awaken in the Belle Époque city of Krat and assemble modular weapons to survive puppet monstrosities in this dark Pinocchio-inspired action RPG.',
+                platforms: [
+                    { name: 'Xbox Series X|S', store: 'Microsoft Store', price: '$59.99', note: '2–3 hr Demo' },
+                    { name: 'PS5 & PS4', store: 'PlayStation Store', price: '$59.99', note: 'Available' },
+                    { name: 'PC (Steam)', store: 'Steam Store', price: '$59.99', note: 'Available' }
+                ],
+                reviews: [
+                    { user: 'KratStalker', rating: 9, text: 'The opening chapters in the demo feature two full bosses and weapon assembly.' }
+                ]
+            },
+            {
+                id: 'starfield-shattered',
+                primaryConsole: 'Xbox',
+                collection: 'new',
+                title: 'Starfield: Fleet Trials',
+                year: '2024',
+                exactDate: 'September 30, 2024',
+                playtime: '3 hr playtime',
+                price: '$69.99',
+                deluxePrice: '$99.99 (Constellation Edition)',
+                genre: 'Action RPG',
+                developer: 'Bethesda Game Studios',
+                score: '8.8',
+                criticScore: '85 / 100',
+                userScore: '4.5 ★',
+                verdict: 'Sci-Fi Space Epic',
+                image: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/064e3b/34d399?text=Starfield+(2024)',
+                description: 'Chart over 1,000 planets, build custom starships, and uncover humanity’s greatest mystery across the Settled Systems.',
+                platforms: [
+                    { name: 'Xbox Series X|S', store: 'Microsoft Store', price: '$69.99', note: '3 hr Trial / Game Pass' },
+                    { name: 'PC (Steam & Xbox)', store: 'Steam Store', price: '$69.99', note: 'Mod Support' }
+                ],
+                reviews: [
+                    { user: 'StarbornCap', rating: 9, text: 'Shipbuilder alone kept me hooked for hours!' }
+                ]
+            },
+            {
+                id: 'street-fighter-6-xbox',
+                primaryConsole: 'Xbox',
+                collection: 'popular',
+                title: 'Street Fighter 6 (Xbox Edition)',
+                year: '2023',
+                exactDate: 'June 2, 2023',
+                playtime: 'Unlimited playtime offline',
+                price: '$59.99',
+                deluxePrice: '$84.99 (Year 1–2 Fighters Edition)',
+                genre: 'Action',
+                developer: 'Capcom',
+                score: '9.5',
+                criticScore: '92 / 100',
+                userScore: '4.9 ★',
+                verdict: 'Crossplay Fighting Hit',
+                image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80',
+                fallback: 'https://placehold.co/800x500/064e3b/34d399?text=Street+Fighter+6+Xbox',
+                description: 'Experience Street Fighter 6 on Xbox Series X|S with low-latency rollback netcode, World Tour avatar creation, and unlimited offline versus demo matches.',
+                platforms: [
+                    { name: 'Xbox Series X|S', store: 'Microsoft Store', price: '$59.99', note: 'Unlimited Offline Demo' },
+                    { name: 'PlayStation 5', store: 'PlayStation Store', price: '$59.99', note: 'Crossplay' },
+                    { name: 'PC (Steam)', store: 'Steam Store', price: '$59.99', note: 'Crossplay' }
+                ],
+                reviews: [
+                    { user: 'XboxFGC', rating: 10, text: 'Runs locked 60fps on Series X and S with instant rollback matches.' }
+                ]
+            }
+        ];
+
+        // 3. News Articles Data
+        const newsArticles = [
+            {
+                tag: 'TOP GAMING NEWS',
+                title: 'Attack on Titan 3 & Jibbers Lead 2026 Playable Console Demo Showcase',
+                meta: 'Published 2 hours ago • By Elena Vance, Senior News Editor',
+                paragraphs: [
+                    'Players across Nintendo Switch, PC, PlayStation 5, and Xbox can now jump into 15 curated playable demos directly through GamePulse’s dedicated console pages.',
+                    'Highlights include a 1–3 hour playable chapter for Attack on Titan 3 on PS5, an unlimited playtime roguelike sandbox demo for Jibbers on PC, and the 2–4 hour Pikmin 4 demo on Switch.'
+                ]
+            }
+        ];
+
+        // 4. Routing & Application State
+        let activeView = 'home'; // 'home' | 'console' | 'detail'
+        let activeConsole = 'Switch'; // 'Switch' | 'PC' | 'PS5' | 'Xbox'
+        let previousView = { view: 'console', console: 'Switch' };
+        let currentGameId = null;
+
+        let currentCollection = 'popular';
+        let currentGenre = 'ALL';
+        let showAllGames = false;
+        let currentUser = null;
+        let isTrailerPlaying = false;
+
+        // 5. Main Navigation Router (Switches between Hub Home, Console Full Pages & Game Detail Page)
+        function navigateTo(view, param = null) {
+            // Hide all top-level page views
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-console-page').classList.add('hidden');
+            document.getElementById('view-game-detail').classList.add('hidden');
+            document.getElementById('mobile-nav').classList.add('hidden');
+
+            // Reset console switcher pill styles
+            document.querySelectorAll('.console-pill').forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'text-cyan-300', 'border-cyan-500/50', 'ring-1', 'ring-cyan-500/30');
+                btn.classList.add('bg-slate-900', 'text-slate-200', 'border-slate-800');
+            });
+
+            if (view === 'home') {
+                activeView = 'home';
+                document.getElementById('view-home').classList.remove('hidden');
+                const homePill = document.getElementById('console-pill-home');
+                homePill.classList.remove('bg-slate-900', 'text-slate-200', 'border-slate-800');
+                homePill.classList.add('bg-slate-800', 'text-cyan-300', 'border-cyan-500/50');
+                renderHubGames();
+            } else if (view === 'console') {
+                activeView = 'console';
+                activeConsole = param || 'Switch';
+                previousView = { view: 'console', console: activeConsole };
+                document.getElementById('view-console-page').classList.remove('hidden');
+
+                const activePill = document.getElementById(`console-pill-${activeConsole}`);
+                if (activePill) {
+                    activePill.classList.remove('bg-slate-900', 'text-slate-200', 'border-slate-800');
+                    activePill.classList.add('bg-slate-800', 'text-cyan-300', 'border-cyan-500/50', 'ring-1', 'ring-cyan-500/30');
+                }
+                renderConsolePage(activeConsole);
+            } else if (view === 'detail') {
+                if (activeView !== 'detail') {
+                    previousView = { view: activeView, console: activeConsole };
+                }
+                activeView = 'detail';
+                currentGameId = param;
+                document.getElementById('view-game-detail').classList.remove('hidden');
+                renderGameDetailPage(param);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function goBackFromDetail() {
+            if (previousView.view === 'console') {
+                navigateTo('console', previousView.console);
+            } else {
+                navigateTo('home');
+            }
+        }
+
+        // 6. Render Dedicated Console Page (Switch / PC / PS5 / Xbox)
+        function renderConsolePage(consoleType) {
+            const meta = consoleMeta[consoleType] || consoleMeta.Switch;
+            const consoleGames = gamesDatabase.filter(g => g.primaryConsole === consoleType);
+
+            // Update Header Texts & Theme
+            document.getElementById('console-page-badge').className = `px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider ${meta.accentBg} ${meta.accentText} border ${meta.accentBorder}`;
+            document.getElementById('console-page-badge').textContent = meta.badgeText;
+            document.getElementById('console-page-title').textContent = `${meta.fullName} Playable Demos`;
+            document.getElementById('console-page-subtitle').textContent = meta.subtitle;
+            document.getElementById('console-hero-glow').className = `absolute -right-16 -top-16 w-72 h-72 rounded-full ${meta.glowColor} blur-3xl pointer-events-none`;
+
+            // Update right-side Console Switcher buttons inside banner
+            ['Switch', 'PC', 'PS5', 'Xbox'].forEach(c => {
+                const btn = document.getElementById(`sub-btn-${c}`);
+                if (!btn) return;
+                if (c === consoleType) {
+                    btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold border ${meta.accentBg} ${meta.accentText} ${meta.accentBorder} shadow-sm transition-all flex items-center justify-between gap-2`;
+                } else {
+                    btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold border bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800 transition-all flex items-center justify-between gap-2`;
+                }
+            });
+
+            // Render Console Game Cards (Matching Sketches 3, 4, 5: Title, Year, Playtime, Price & Prominent "Play Now" Button)
+            const grid = document.getElementById('console-games-grid');
+            grid.innerHTML = consoleGames.map(game => `
+                <article class="rounded-2xl bg-slate-850 border border-slate-800 hover:border-cyan-500/50 overflow-hidden shadow-xl transition-all flex flex-col sm:flex-row group">
+                    <!-- Left Thumbnail -->
+                    <div onclick="navigateTo('detail', '${game.id}')" class="sm:w-52 h-48 sm:h-auto relative overflow-hidden bg-slate-950 shrink-0 cursor-pointer">
+                        <img src="${game.image}"
+                             onerror="this.src='${game.fallback}'"
+                             alt="${game.title}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/90 border border-slate-700 font-mono text-xs font-extrabold text-white">
+                            ${game.year}
+                        </span>
+                        <div class="absolute bottom-3 left-3 flex items-center gap-1 px-2 py-0.5 rounded bg-slate-950/90 border border-amber-500/30">
+                            <i data-lucide="star" class="w-3 h-3 text-amber-400 fill-amber-400"></i>
+                            <span class="text-xs font-bold text-white">${game.score}</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Info & "Play Now" Action -->
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <h2 onclick="navigateTo('detail', '${game.id}')" class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors cursor-pointer">
+                                    ${game.title}
+                                </h2>
+                                <span class="font-mono text-sm font-extrabold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg shrink-0">
+                                    ${game.price}
+                                </span>
+                            </div>
+
+                            <!-- Metadata Pills: Release Year + Demo Playtime (Directly from sketches) -->
+                            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs font-bold text-violet-300">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                    ${game.year}
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 font-mono text-xs font-bold text-cyan-300">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                    ${game.playtime}
+                                </span>
+                            </div>
+
+                            <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed pt-1">
+                                ${game.description}
+                            </p>
+                        </div>
+
+                        <!-- Bottom Row: Platforms Mini-List + Prominent "Play Now" Button -->
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                            <span class="text-[11px] text-slate-400 truncate">
+                                Platforms: <strong class="text-slate-200">${game.platforms.map(p => p.name.split(' ')[0]).join(', ')}</strong>
+                            </span>
+
+                            <button onclick="navigateTo('detail', '${game.id}')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r ${meta.btnGradient} font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center gap-2 shrink-0">
+                                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                <span>Play Now</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 7. Render Dedicated 2-Column Game Detail Page (Sketch 2)
+        function renderGameDetailPage(gameId) {
+            const game = gamesDatabase.find(g => g.id === gameId) || gamesDatabase[0];
+            currentGameId = game.id;
+            isTrailerPlaying = false;
+
+            // Reset Trailer & Demo UI states
+            document.getElementById('trailer-playing-hud').classList.add('hidden');
+            document.getElementById('trailer-play-icon').setAttribute('data-lucide', 'play');
+            document.getElementById('demo-launch-status').classList.add('hidden');
+            document.getElementById('detail-launch-btn-text').textContent = `Launch ${game.playtime} Demo`;
+
+            // Breadcrumb & Top Header
+            const backConsole = previousView.view === 'console' ? previousView.console : game.primaryConsole;
+            document.getElementById('detail-back-label').textContent = previousView.view === 'console' ? `Back to ${backConsole} Page` : 'Back to Hub Home';
+            document.getElementById('detail-breadcrumb-console').textContent = game.primaryConsole;
+            document.getElementById('detail-breadcrumb-title').textContent = game.title;
+            document.getElementById('detail-header-demo-badge').textContent = `Demo: ${game.playtime}`;
+
+            document.getElementById('detail-genre-badge').textContent = game.genre;
+            document.getElementById('detail-developer-text').textContent = `${game.developer} • Released ${game.year}`;
+            document.getElementById('detail-main-title').textContent = game.title;
+            document.getElementById('detail-short-desc').textContent = game.description;
+            document.getElementById('detail-verdict-text').textContent = game.verdict;
+            document.getElementById('detail-score-box').textContent = game.score;
+
+            // Left Column: Trailer & Demo
+            const poster = document.getElementById('detail-trailer-poster');
+            poster.src = game.image;
+            poster.onerror = function() { this.src = game.fallback; };
+
+            document.getElementById('detail-demo-playtime').textContent = game.playtime;
+            document.getElementById('detail-demo-heading').textContent = `${game.title} — Free Playable Demo`;
+            document.getElementById('detail-critic-score').textContent = game.criticScore;
+            document.getElementById('detail-user-score').textContent = game.userScore;
+
+            renderDetailReviews(game);
+
+            // Right Column: Year of Game, Prices & Available Platforms
+            document.getElementById('detail-year-pill').textContent = game.year;
+            document.getElementById('detail-release-year').textContent = game.year;
+            document.getElementById('detail-side-playtime').textContent = game.playtime;
+            document.getElementById('detail-exact-date').textContent = game.exactDate;
+
+            document.getElementById('detail-price-demo-sub').textContent = `${game.playtime} included free`;
+            document.getElementById('detail-standard-price').textContent = game.price;
+            document.getElementById('detail-deluxe-price').textContent = game.deluxePrice;
+
+            document.getElementById('detail-platform-count').textContent = `${game.platforms.length} Platforms`;
+            document.getElementById('detail-platforms-list').innerHTML = game.platforms.map(p => `
+                <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-white">${p.name}</p>
+                        <p class="text-[11px] text-cyan-400 font-medium">${p.store} &bull; ${p.note}</p>
+                    </div>
+                    <button onclick="showToast('Opening ${p.store} for ${game.title} (${p.price})...')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-white border border-slate-700 font-mono text-xs font-bold transition-colors shrink-0">
+                        ${p.price} ↗
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderDetailReviews(game) {
+            document.getElementById('detail-review-count').textContent = `${game.reviews.length} Player Reviews`;
+            document.getElementById('detail-reviews-list').innerHTML = game.reviews.map(r => `
+                <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800/90 space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-white">@${r.user}</span>
+                        <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-[11px] font-bold">★ ${r.rating}/10</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${r.text}</p>
+                </div>
+            `).join('');
+        }
+
+        function submitDetailPageReview(e) {
+            e.preventDefault();
+            const game = gamesDatabase.find(g => g.id === currentGameId);
+            if (!game) return;
+            const rating = document.getElementById('detail-review-rating').value;
+            const input = document.getElementById('detail-review-input');
+            const author = currentUser ? currentUser.name.replace(/\s+/g, '') : 'DemoTester';
+
+            game.reviews.unshift({
+                user: author,
+                rating: rating,
+                text: input.value.trim()
+            });
+            input.value = '';
+            renderDetailReviews(game);
+            showToast('Your rating & review has been published!');
+        }
+
+        // Interactive Trailer Player Controls
+        function toggleTrailerPlayback() {
+            isTrailerPlaying = !isTrailerPlaying;
+            const hud = document.getElementById('trailer-playing-hud');
+            const icon = document.getElementById('trailer-play-icon');
+
+            if (isTrailerPlaying) {
+                hud.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'pause');
+                showToast('Playing official gameplay trailer...');
+            } else {
+                hud.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'play');
+            }
+            lucide.createIcons();
+        }
+
+        function selectTrailerClip(clipTitle) {
+            document.getElementById('trailer-now-playing-label').textContent = `Now Playing: ${clipTitle}`;
+            if (!isTrailerPlaying) {
+                toggleTrailerPlayback();
+            }
+        }
+
+        // Interactive Demo Launcher Simulation
+        function launchGameDemo() {
+            const game = gamesDatabase.find(g => g.id === currentGameId);
+            if (!game) return;
+            const statusBox = document.getElementById('demo-launch-status');
+            const bar = document.getElementById('demo-progress-bar');
+            const pct = document.getElementById('demo-status-percent');
+            const label = document.getElementById('demo-status-label');
+
+            statusBox.classList.remove('hidden');
+            let progress = 0;
+            bar.style.width = '0%';
+            label.textContent = `Preparing ${game.title} (${game.playtime})...`;
+
+            const timer = setInterval(() => {
+                progress += 25;
+                bar.style.width = `${progress}%`;
+                pct.textContent = `${progress}%`;
+                if (progress >= 100) {
+                    clearInterval(timer);
+                    label.textContent = `Demo Ready! ${game.title} (${game.playtime}) launched.`;
+                    showToast(`${game.title} playable demo is now active!`);
+                }
+            }, 260);
+        }
+
+        // 8. Render Hub Home Game Cards
+        function renderHubGames() {
+            const grid = document.getElementById('games-grid');
+            let filtered = gamesDatabase;
+
+            if (!showAllGames) {
+                filtered = filtered.filter(g => g.collection === currentCollection);
+            }
+            if (currentGenre !== 'ALL') {
+                filtered = filtered.filter(g => g.genre === currentGenre);
+            }
+
+            // Show 6 cards max unless "View All" is toggled on
+            const displayed = showAllGames ? filtered : filtered.slice(0, 6);
+
+            if (displayed.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full rounded-2xl bg-slate-850 border border-slate-800 p-8 text-center space-y-2">
+                        <p class="text-base font-bold text-white">No games match this genre filter.</p>
+                        <button onclick="filterGamesByGenre('ALL')" class="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs">Reset Genre Filter</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = displayed.map(game => `
+                <article onclick="navigateTo('detail', '${game.id}')" class="group cursor-pointer rounded-2xl bg-slate-850 border border-slate-800 hover:border-cyan-500/60 overflow-hidden shadow-lg hover:shadow-cyan-500/10 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-60 overflow-hidden bg-slate-950">
+                            <img src="${game.image}"
+                                 onerror="this.src='${game.fallback}'"
+                                 alt="${game.title} Cover Art"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent"></div>
+
+                            <!-- Console & Year Badge -->
+                            <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold bg-slate-950/90 text-cyan-300 border border-slate-700/80 backdrop-blur-md">
+                                ${game.primaryConsole} &bull; ${game.year}
+                            </span>
+
+                            <!-- Rating Badge -->
+                            <div class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-lg bg-slate-950/90 border border-amber-500/40 flex items-center gap-1 backdrop-blur-md">
+                                <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i>
+                                <span class="text-xs font-extrabold text-white">${game.score}</span>
+                            </div>
+
+                            <div class="absolute bottom-3 left-4 right-4">
+                                <p class="text-[11px] font-mono text-emerald-300 font-semibold">${game.playtime}</p>
+                                <h3 class="font-display text-xl font-bold text-white group-hover:text-cyan-300 transition-colors leading-tight">
+                                    ${game.title}
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div class="p-4 space-y-2.5">
+                            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                                ${game.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-4 py-3 bg-slate-950/70 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                        <span class="font-mono text-xs font-extrabold text-white">${game.price}</span>
+                        <span class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs font-bold group-hover:bg-cyan-500 group-hover:text-slate-950 transition-colors inline-flex items-center gap-1">
+                            Play Now <i data-lucide="play" class="w-3 h-3 fill-current"></i>
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function setGameCollection(collection) {
+            currentCollection = collection;
+            showAllGames = false;
+            updateViewAllButton();
+
+            const popBtn = document.getElementById('btn-collection-popular');
+            const newBtn = document.getElementById('btn-collection-new');
+            const heading = document.getElementById('games-section-heading');
+
+            if (collection === 'popular') {
+                popBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 shadow transition-all';
+                newBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+                heading.innerHTML = `<i data-lucide="flame" class="w-6 h-6 text-rose-500"></i><span>Popular &amp; Hot Games</span>`;
+            } else {
+                newBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-violet-500 to-cyan-500 text-slate-950 shadow transition-all';
+                popBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+                heading.innerHTML = `<i data-lucide="sparkles" class="w-6 h-6 text-cyan-400"></i><span>New &amp; Upcoming Games</span>`;
+            }
+            renderHubGames();
+        }
+
+        function toggleViewAll() {
+            showAllGames = !showAllGames;
+            updateViewAllButton();
+            const heading = document.getElementById('games-section-heading');
+            if (showAllGames) {
+                heading.innerHTML = `<i data-lucide="layout-grid" class="w-6 h-6 text-cyan-400"></i><span>All Games &amp; Demos (${gamesDatabase.length})</span>`;
+                renderHubGames();
+            } else {
+                setGameCollection(currentCollection);
+            }
+        }
+
+        function updateViewAllButton() {
+            const label = document.getElementById('view-all-label');
+            const icon = document.getElementById('view-all-icon');
+            label.textContent = showAllGames ? 'Show Less' : 'View All';
+            icon.style.transform = showAllGames ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function filterGamesByGenre(genre) {
+            currentGenre = genre;
+            document.querySelectorAll('.genre-pill').forEach(btn => {
+                if (btn.textContent.trim() === genre || (genre === 'ALL' && btn.textContent.trim() === 'All Genres')) {
+                    btn.className = 'genre-pill active px-3 py-1 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition-all';
+                } else {
+                    btn.className = 'genre-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700 transition-all';
+                }
+            });
+            renderHubGames();
+        }
+
+        function switchHomeSection(section) {
+            navigateTo('home');
+            const contextBanner = document.getElementById('category-context-banner');
+            const contextTitle = document.getElementById('context-title');
+            const contextDesc = document.getElementById('context-desc');
+            const aboutSection = document.getElementById('about-us-section');
+            const heroSection = document.getElementById('hero-section');
+            const gamesSection = document.getElementById('games-showcase-section');
+
+            aboutSection.classList.add('hidden');
+            contextBanner.classList.remove('hidden');
+
+            if (section === 'reviews') {
+                contextTitle.textContent = 'Ratings & Reviews Directory';
+                contextDesc.textContent = 'Click any game to inspect its full trailer, playable demo, release year, price, and reviews.';
+                showAllGames = true;
+                updateViewAllButton();
+                renderHubGames();
+                gamesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (section === 'news') {
+                contextTitle.textContent = 'Game News & Live Events Hub';
+                contextDesc.textContent = 'Breaking industry announcements and showcase demo schedules.';
+                heroSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (section === 'hot') {
+                contextTitle.textContent = "What's Hot Right Now";
+                contextDesc.textContent = 'Top-trending titles dominating player charts and demo downloads.';
+                setGameCollection('popular');
+                gamesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (section === 'about') {
+                contextTitle.textContent = 'About GamePulse';
+                contextDesc.textContent = 'Learn how we organize console demo hubs, ratings, and storefront links.';
+                aboutSection.classList.remove('hidden');
+                aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        }
+
+        // Sign-In Modal Logic
+        function openSignInModal() {
+            const modal = document.getElementById('signin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSignInModal() {
+            const modal = document.getElementById('signin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function completeSignIn(provider) {
+            currentUser = {
+                name: provider === 'Google' ? 'Alex Mercer' : `${provider} Gamer`,
+                email: provider === 'Google' ? 'alex.mercer@gmail.com' : `player@${provider.toLowerCase()}.gg`,
+                provider: provider
+            };
+            updateUserUI();
+            closeSignInModal();
+            showToast(`Signed in with ${provider}!`);
+        }
+
+        function handleEmailSignIn(e) {
+            e.preventDefault();
+            const email = document.getElementById('signin-email-input').value.trim();
+            const namePart = email.split('@')[0];
+            currentUser = {
+                name: namePart.charAt(0).toUpperCase() + namePart.slice(1),
+                email: email,
+                provider: 'GamePulse'
+            };
+            updateUserUI();
+            closeSignInModal();
+            showToast(`Welcome back, ${currentUser.name}!`);
+        }
+
+        function signOutUser() {
+            currentUser = null;
+            updateUserUI();
+            closeSignInModal();
+            showToast('You have been signed out.');
+        }
+
+        function updateUserUI() {
+            const displayName = document.getElementById('user-display-name');
+            const displaySub = document.getElementById('user-display-sub');
+            const avatarCircle = document.getElementById('user-avatar-circle');
+            const signedInPanel = document.getElementById('signed-in-panel');
+            const signedOutPanel = document.getElementById('signed-out-panel');
+
+            if (currentUser) {
+                displayName.textContent = currentUser.name;
+                displaySub.textContent = `${currentUser.provider} Linked`;
+                avatarCircle.innerHTML = `<span class="font-display font-bold text-xs text-cyan-300">${currentUser.name.slice(0, 2).toUpperCase()}</span>`;
+                avatarCircle.classList.add('border-cyan-400', 'bg-cyan-950');
+
+                document.getElementById('logged-in-name').textContent = currentUser.name;
+                document.getElementById('logged-in-email').textContent = currentUser.email;
+                signedInPanel.classList.remove('hidden');
+                signedOutPanel.classList.add('hidden');
+            } else {
+                displayName.textContent = 'Sign In';
+                displaySub.textContent = 'Google / Account';
+                avatarCircle.innerHTML = `<i data-lucide="user" class="w-5 h-5"></i>`;
+                avatarCircle.classList.remove('border-cyan-400', 'bg-cyan-950');
+                signedInPanel.classList.add('hidden');
+                signedOutPanel.classList.remove('hidden');
+                lucide.createIcons();
+            }
+        }
+
+        function openNewsModal(index) {
+            const article = newsArticles[index] || newsArticles[0];
+            document.getElementById('news-modal-tag').textContent = article.tag;
+            document.getElementById('news-modal-title').textContent = article.title;
+            document.getElementById('news-modal-meta').textContent = article.meta;
+            document.getElementById('news-modal-body').innerHTML = article.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+            const modal = document.getElementById('news-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNewsModal() {
+            const modal = document.getElementById('news-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        function startCountdown() {
+            let totalSeconds = 2 * 3600 + 44 * 60 + 19;
+            const timerEl = document.getElementById('countdown-timer');
+            setInterval(() => {
+                if (totalSeconds <= 0) return;
+                totalSeconds--;
+                const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+                const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+                const s = String(totalSeconds % 60).padStart(2, '0');
+                if (timerEl) timerEl.textContent = `${h}h ${m}m ${s}s`;
+            }, 1000);
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeSignInModal();
+                closeNewsModal();
+            }
+        });
+
+        ['signin-modal', 'news-modal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', (e) => {
+                if (e.target.id === id) {
+                    closeSignInModal();
+                    closeNewsModal();
+                }
+            });
+        });
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHubGames();
+            startCountdown();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
